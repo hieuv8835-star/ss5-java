@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let readerIds = [];
+        let readerNames = [];
+        let borrowedBooks = [];
+        let overdueDays = [];
+
+        let n = parseInt(prompt("Hôm nay có bao nhiêu bạn đọc bị ghi nhận quá hạn?"));
+
+        for (let i = 0; i < n; i++) {
+            let id;
+            let isDuplicate;
+
+            do {
+                id = prompt(`Nhập mã thẻ bạn đọc thứ ${i + 1}:`);
+                isDuplicate = false;
+
+                for (let j = 0; j < readerIds.length; j++) {
+                    if (readerIds[j] === id) {
+                        isDuplicate = true;
+                        break;
+                    }
+                }
+            } while (id === "" || isDuplicate);
+
+            let name;
+            do {
+                name = prompt(`Nhập tên bạn đọc thứ ${i + 1}:`);
+            } while (name === "");
+
+            let books = prompt(
+                `Nhập các mã sách đang mượn của bạn đọc thứ ${i + 1} (cách nhau bởi dấu phẩy):`
+            );
+
+            let days;
+            do {
+                days = parseInt(prompt(`Nhập số ngày quá hạn của bạn đọc thứ ${i + 1}:`));
+            } while (isNaN(days) || days < 0);
+
+            readerIds.push(id);
+            readerNames.push(name);
+            borrowedBooks.push(books);
+            overdueDays.push(days);
+        }
+
+
+        let countOver10 = 0;
+        for (let i = 0; i < overdueDays.length; i++) {
+            if (overdueDays[i] >= 10) {
+                countOver10++;
+            }
+        }
+        console.log("Tổng số bạn đọc quá hạn từ 10 ngày trở lên:", countOver10);
+
+
+        console.log("Danh sách mã thẻ bạn đọc mượn cả sách JS và PYT:");
+        for (let i = 0; i < borrowedBooks.length; i++) {
+            let booksLower = borrowedBooks[i].toLowerCase();
+            if (booksLower.includes("js") && booksLower.includes("pyt")) {
+                console.log(readerIds[i]);
+            }
+        }
+
+
+        let maxIndex = 0;
+        for (let i = 1; i < overdueDays.length; i++) {
+            if (overdueDays[i] > overdueDays[maxIndex]) {
+                maxIndex = i;
+            }
+        }
+        console.log(
+            "Bạn đọc có số ngày quá hạn cao nhất:",
+            readerNames[maxIndex]
+        );
+
+
+        let countOver7 = 0;
+        for (let i = 0; i < overdueDays.length; i++) {
+            if (overdueDays[i] >= 7) {
+                countOver7++;
+            }
+        }
+
+        if (countOver7 === 0) {
+            console.log("Tình hình trả sách hôm nay khá tốt!");
+        } else if (countOver7 >= 1 && countOver7 <= 4) {
+            console.log("Cần gửi nhắc nhở cho một số bạn đọc!");
+        } else {
+            console.log("Tình trạng quá hạn nghiêm trọng! Cần liên hệ ngay!");
+        }
+
+    </script>
+</body>
+
+</html>
